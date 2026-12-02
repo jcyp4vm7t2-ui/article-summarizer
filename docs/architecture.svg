@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="480" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">Article Summarizer: architecture</text>
+
+  <!-- Vercel zone -->
+  <rect x="300" y="60" width="330" height="400" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="6 4"/>
+  <text x="465" y="84" text-anchor="middle" fill="#475569" font-weight="bold">Vercel (Next.js, server side)</text>
+
+  <!-- Browser -->
+  <rect x="30" y="200" width="170" height="90" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="115" y="238" text-anchor="middle" font-weight="bold" fill="#1e3a8a">Browser</text>
+  <text x="115" y="260" text-anchor="middle" fill="#1e3a8a">form + list</text>
+  <text x="115" y="278" text-anchor="middle" fill="#1e3a8a">no secrets</text>
+
+  <!-- Route handler -->
+  <rect x="340" y="110" width="250" height="100" rx="10" fill="#e0e7ff" stroke="#4f46e5"/>
+  <text x="465" y="140" text-anchor="middle" font-weight="bold" fill="#312e81">POST /api/summarize</text>
+  <text x="465" y="162" text-anchor="middle" fill="#312e81">validate, fetch, summarize,</text>
+  <text x="465" y="180" text-anchor="middle" fill="#312e81">save, map errors</text>
+
+  <!-- Server component -->
+  <rect x="340" y="330" width="250" height="90" rx="10" fill="#e0e7ff" stroke="#4f46e5"/>
+  <text x="465" y="362" text-anchor="middle" font-weight="bold" fill="#312e81">GET / (server component)</text>
+  <text x="465" y="384" text-anchor="middle" fill="#312e81">reads latest 100, renders HTML</text>
+
+  <!-- Website -->
+  <rect x="760" y="70" width="170" height="70" rx="10" fill="#fef3c7" stroke="#d97706"/>
+  <text x="845" y="100" text-anchor="middle" font-weight="bold" fill="#78350f">Target website</text>
+  <text x="845" y="120" text-anchor="middle" fill="#78350f">public pages only</text>
+
+  <!-- Gemini -->
+  <rect x="760" y="170" width="170" height="70" rx="10" fill="#fce7f3" stroke="#db2777"/>
+  <text x="845" y="200" text-anchor="middle" font-weight="bold" fill="#831843">Gemini API</text>
+  <text x="845" y="220" text-anchor="middle" fill="#831843">free tier, key on server</text>
+
+  <!-- Supabase -->
+  <rect x="740" y="290" width="210" height="130" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="845" y="322" text-anchor="middle" font-weight="bold" fill="#14532d">Supabase Postgres</text>
+  <text x="845" y="346" text-anchor="middle" fill="#14532d">table: summaries</text>
+  <text x="845" y="366" text-anchor="middle" fill="#14532d">RLS ON, no policies</text>
+  <text x="845" y="386" text-anchor="middle" fill="#14532d">only service key gets in</text>
+
+  <!-- arrows -->
+  <path d="M200 230 L340 160" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <text x="215" y="180" fill="#334155">1. POST {url}</text>
+
+  <path d="M590 130 L760 105" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <text x="615" y="108" fill="#334155">2. fetch page</text>
+
+  <path d="M590 165 L760 200" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <text x="615" y="196" fill="#334155">3. summarize</text>
+
+  <path d="M590 195 L740 310" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <text x="640" y="262" fill="#334155">4. insert</text>
+
+  <path d="M200 270 L340 360" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <text x="205" y="335" fill="#334155">5. GET /</text>
+
+  <path d="M590 375 L740 375" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <text x="625" y="365" fill="#334155">6. select</text>
+
+  <text x="480" y="500" text-anchor="middle" fill="#475569">7. HTML list returns to the browser, so a refresh always shows saved rows.</text>
+  <text x="480" y="522" text-anchor="middle" fill="#475569">The browser only talks to our Vercel app. Keys never leave the server.</text>
+</svg>
