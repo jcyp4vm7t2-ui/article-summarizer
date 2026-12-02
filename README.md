@@ -2,7 +2,7 @@
 
 Paste a URL. The server fetches the page, summarizes it with Google Gemini (free tier), and stores the URL and summary in Supabase. The page lists every saved summary and survives a refresh.
 
-**Live app:** `<ADD VERCEL URL>`
+**Live app:** https://article-summarizer-iota.vercel.app
 
 ## Stack (all free tiers)
 | Part | Choice | Why |

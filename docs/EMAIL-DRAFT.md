@@ -7,7 +7,7 @@ Hi,
 
 Here is my submission for the AI Builder test project.
 
-- Live app: <VERCEL URL>
+- Live app: https://article-summarizer-iota.vercel.app
 - GitHub repo: <GITHUB URL>
 - Loom (2 min): <LOOM URL>
 
